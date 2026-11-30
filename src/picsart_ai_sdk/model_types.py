@@ -233,6 +233,8 @@ __all__ = [
     "PixverseV6FusionInput",
     "PixverseV6ImageInput",
     "PixverseV6Input",
+    "QwenAudio31TtsFlashInput",
+    "QwenAudio31TtsNextInput",
     "QwenImage2Input",
     "QwenImage2ProInput",
     "QwenImage30Input",
@@ -3163,6 +3165,36 @@ PixverseV6ImageInput = TypedDict(
 )
 
 
+QwenAudio31TtsFlashInput = TypedDict(
+    "QwenAudio31TtsFlashInput",
+    {
+        "prompt": str,
+        "voiceId": NotRequired[str],
+        "format": NotRequired[Literal["mp3", "wav"]],
+        "sampleRate": NotRequired[Literal[8000, 12000, 16000, 22050, 24000, 44100, 48000]],
+        "volume": NotRequired[float],
+        "rate": NotRequired[float],
+        "pitch": NotRequired[float],
+        "seed": NotRequired[int],
+    },
+)
+
+
+QwenAudio31TtsNextInput = TypedDict(
+    "QwenAudio31TtsNextInput",
+    {
+        "prompt": str,
+        "audioUrls": NotRequired[list[str]],
+        "format": NotRequired[Literal["wav", "mp3"]],
+        "sampleRate": NotRequired[Literal[8000, 16000, 24000, 44100, 48000]],
+        "channels": NotRequired[Literal[1, 2]],
+        "volume": NotRequired[float],
+        "rate": NotRequired[float],
+        "seed": NotRequired[int],
+    },
+)
+
+
 QwenImage2Input = TypedDict(
     "QwenImage2Input",
     {
@@ -4534,6 +4566,8 @@ TypedModelId = Literal[
     "pixverse-v6",
     "pixverse-v6-fusion",
     "pixverse-v6-image",
+    "qwen-audio-3.1-tts-flash",
+    "qwen-audio-3.1-tts-next",
     "qwen-image-2",
     "qwen-image-2-pro",
     "qwen-image-3.0",
@@ -4900,6 +4934,8 @@ ModelInputById = TypedDict(
         "pixverse-v6": PixverseV6Input,
         "pixverse-v6-fusion": PixverseV6FusionInput,
         "pixverse-v6-image": PixverseV6ImageInput,
+        "qwen-audio-3.1-tts-flash": QwenAudio31TtsFlashInput,
+        "qwen-audio-3.1-tts-next": QwenAudio31TtsNextInput,
         "qwen-image-2": QwenImage2Input,
         "qwen-image-2-pro": QwenImage2ProInput,
         "qwen-image-3.0": QwenImage30Input,
