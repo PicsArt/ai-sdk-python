@@ -142,6 +142,8 @@ __all__ = [
     "HunyuanV3Input",
     "Ideogram45Input",
     "Ideogram45PreciseEditInput",
+    "Ideogram46Input",
+    "Ideogram46PreciseEditInput",
     "IdeogramCharacterInput",
     "IdeogramPImageInput",
     "IdeogramV3Input",
@@ -1209,7 +1211,7 @@ Gemini4NeonInput = TypedDict(
         "prompt": str,
         "imageUrls": NotRequired[list[str]],
         "videoUrl": NotRequired[str],
-        "thinking": NotRequired[Literal["off", "low", "medium", "high"]],
+        "thinking": NotRequired[Literal["off", "low", "medium", "high", "xhigh"]],
     },
 )
 
@@ -1943,6 +1945,39 @@ Ideogram45Input = TypedDict(
 
 Ideogram45PreciseEditInput = TypedDict(
     "Ideogram45PreciseEditInput",
+    {
+        "prompt": str,
+        "startFrame": str,
+        "mask": NotRequired[str],
+        "contextWindow": NotRequired[str],
+        "imageUrls": NotRequired[list[str]],
+        "quality": NotRequired[Literal["very_low", "low", "medium", "high"]],
+        "count": NotRequired[Literal[1, 2, 3, 4, 5, 6, 7, 8]],
+        "seed": NotRequired[int],
+        "enableCopyrightDetection": NotRequired[bool],
+    },
+)
+
+
+Ideogram46Input = TypedDict(
+    "Ideogram46Input",
+    {
+        "prompt": str,
+        "imageUrls": NotRequired[list[str]],
+        "mask": NotRequired[str],
+        "aspectRatio": NotRequired[Literal["auto", "source", "1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "5:4", "4:5", "8:5", "5:8", "2:1", "1:2", "3:1", "1:3"]],
+        "resolution": NotRequired[Literal["1K", "2K", "4K"]],
+        "magicPrompt": NotRequired[Literal["auto", "on", "off"]],
+        "quality": NotRequired[Literal["very_low", "low", "medium", "high"]],
+        "count": NotRequired[Literal[1, 2, 3, 4, 5, 6, 7, 8]],
+        "seed": NotRequired[int],
+        "enableCopyrightDetection": NotRequired[bool],
+    },
+)
+
+
+Ideogram46PreciseEditInput = TypedDict(
+    "Ideogram46PreciseEditInput",
     {
         "prompt": str,
         "startFrame": str,
@@ -4454,6 +4489,8 @@ TypedModelId = Literal[
     "hunyuan-v3",
     "ideogram-4-5",
     "ideogram-4-5-precise-edit",
+    "ideogram-4-6",
+    "ideogram-4-6-precise-edit",
     "ideogram-character",
     "ideogram-p-image",
     "ideogram-v3",
@@ -4820,6 +4857,8 @@ ModelInputById = TypedDict(
         "hunyuan-v3": HunyuanV3Input,
         "ideogram-4-5": Ideogram45Input,
         "ideogram-4-5-precise-edit": Ideogram45PreciseEditInput,
+        "ideogram-4-6": Ideogram46Input,
+        "ideogram-4-6-precise-edit": Ideogram46PreciseEditInput,
         "ideogram-character": IdeogramCharacterInput,
         "ideogram-p-image": IdeogramPImageInput,
         "ideogram-v3": IdeogramV3Input,
