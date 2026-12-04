@@ -29,7 +29,6 @@ __all__ = [
     "ClaudeOpus48Input",
     "ClaudeOpus55Input",
     "ClaudeOpus5Input",
-    "ClaudeSonnet45Input",
     "ClaudeSonnet46Input",
     "ClaudeSonnet5Input",
     "CreatifyAuroraInput",
@@ -206,6 +205,7 @@ __all__ = [
     "MinimaxH3MaxTurboInput",
     "MinimaxM31FlashInput",
     "MinimaxM3Input",
+    "MinimaxM4Input",
     "MinimaxMusicV2Input",
     "MinimaxMusicV3Input",
     "MireloSfx20TextToAudioInput",
@@ -456,15 +456,6 @@ ClaudeOpus5Input = TypedDict(
 
 ClaudeOpus55Input = TypedDict(
     "ClaudeOpus55Input",
-    {
-        "prompt": str,
-        "imageUrls": NotRequired[list[str]],
-    },
-)
-
-
-ClaudeSonnet45Input = TypedDict(
-    "ClaudeSonnet45Input",
     {
         "prompt": str,
         "imageUrls": NotRequired[list[str]],
@@ -1387,7 +1378,7 @@ Gpt52Input = TypedDict(
     {
         "prompt": str,
         "imageUrls": NotRequired[list[str]],
-        "thinking": NotRequired[Literal["off", "low", "medium", "high"]],
+        "thinking": NotRequired[Literal["off", "low", "medium", "high", "xhigh"]],
     },
 )
 
@@ -1397,7 +1388,7 @@ Gpt55Input = TypedDict(
     {
         "prompt": str,
         "imageUrls": NotRequired[list[str]],
-        "thinking": NotRequired[Literal["off", "low", "medium", "high"]],
+        "thinking": NotRequired[Literal["off", "low", "medium", "high", "xhigh"]],
     },
 )
 
@@ -1407,7 +1398,7 @@ Gpt56LunaInput = TypedDict(
     {
         "prompt": str,
         "imageUrls": NotRequired[list[str]],
-        "thinking": NotRequired[Literal["off", "low", "medium", "high"]],
+        "thinking": NotRequired[Literal["off", "low", "medium", "high", "xhigh"]],
     },
 )
 
@@ -1417,7 +1408,7 @@ Gpt56SolInput = TypedDict(
     {
         "prompt": str,
         "imageUrls": NotRequired[list[str]],
-        "thinking": NotRequired[Literal["off", "low", "medium", "high"]],
+        "thinking": NotRequired[Literal["off", "low", "medium", "high", "xhigh"]],
     },
 )
 
@@ -1427,7 +1418,7 @@ Gpt56TerraInput = TypedDict(
     {
         "prompt": str,
         "imageUrls": NotRequired[list[str]],
-        "thinking": NotRequired[Literal["off", "low", "medium", "high"]],
+        "thinking": NotRequired[Literal["off", "low", "medium", "high", "xhigh"]],
     },
 )
 
@@ -1437,7 +1428,7 @@ Gpt6AstraInput = TypedDict(
     {
         "prompt": str,
         "imageUrls": NotRequired[list[str]],
-        "thinking": NotRequired[Literal["off", "low", "medium", "high"]],
+        "thinking": NotRequired[Literal["off", "low", "medium", "high", "xhigh"]],
     },
 )
 
@@ -1447,7 +1438,7 @@ Gpt6LunaInput = TypedDict(
     {
         "prompt": str,
         "imageUrls": NotRequired[list[str]],
-        "thinking": NotRequired[Literal["off", "low", "medium", "high"]],
+        "thinking": NotRequired[Literal["off", "low", "medium", "high", "xhigh"]],
     },
 )
 
@@ -1479,7 +1470,7 @@ Gpt6SolInput = TypedDict(
     {
         "prompt": str,
         "imageUrls": NotRequired[list[str]],
-        "thinking": NotRequired[Literal["off", "low", "medium", "high"]],
+        "thinking": NotRequired[Literal["off", "low", "medium", "high", "xhigh"]],
     },
 )
 
@@ -1489,7 +1480,7 @@ Gpt61SolInput = TypedDict(
     {
         "prompt": str,
         "imageUrls": NotRequired[list[str]],
-        "thinking": NotRequired[Literal["off", "low", "medium", "high"]],
+        "thinking": NotRequired[Literal["off", "low", "medium", "high", "xhigh"]],
     },
 )
 
@@ -1499,7 +1490,7 @@ Gpt61TerraInput = TypedDict(
     {
         "prompt": str,
         "imageUrls": NotRequired[list[str]],
-        "thinking": NotRequired[Literal["off", "low", "medium", "high"]],
+        "thinking": NotRequired[Literal["off", "low", "medium", "high", "xhigh"]],
     },
 )
 
@@ -1509,7 +1500,7 @@ Gpt62AstraInput = TypedDict(
     {
         "prompt": str,
         "imageUrls": NotRequired[list[str]],
-        "thinking": NotRequired[Literal["off", "low", "medium", "high"]],
+        "thinking": NotRequired[Literal["off", "low", "medium", "high", "xhigh"]],
     },
 )
 
@@ -1519,7 +1510,7 @@ Gpt62SolInput = TypedDict(
     {
         "prompt": str,
         "imageUrls": NotRequired[list[str]],
-        "thinking": NotRequired[Literal["off", "low", "medium", "high"]],
+        "thinking": NotRequired[Literal["off", "low", "medium", "high", "xhigh"]],
     },
 )
 
@@ -1650,7 +1641,7 @@ Grok47Input = TypedDict(
     {
         "prompt": str,
         "imageUrls": NotRequired[list[str]],
-        "thinking": NotRequired[Literal["low", "medium", "high"]],
+        "thinking": NotRequired[Literal["low", "medium", "high", "xhigh"]],
     },
 )
 
@@ -2046,7 +2037,7 @@ KimiK3Input = TypedDict(
     {
         "prompt": str,
         "imageUrls": NotRequired[list[str]],
-        "thinking": NotRequired[Literal["low", "high"]],
+        "thinking": NotRequired[Literal["low", "high", "max"]],
     },
 )
 
@@ -2056,7 +2047,7 @@ KimiK31ProInput = TypedDict(
     {
         "prompt": str,
         "imageUrls": NotRequired[list[str]],
-        "thinking": NotRequired[Literal["low", "high"]],
+        "thinking": NotRequired[Literal["low", "high", "max"]],
     },
 )
 
@@ -2066,7 +2057,7 @@ KimiK31ProHighspeedInput = TypedDict(
     {
         "prompt": str,
         "imageUrls": NotRequired[list[str]],
-        "thinking": NotRequired[Literal["low", "high"]],
+        "thinking": NotRequired[Literal["low", "high", "max"]],
     },
 )
 
@@ -2864,7 +2855,17 @@ MinimaxM31FlashInput = TypedDict(
     {
         "prompt": str,
         "imageUrls": NotRequired[list[str]],
-        "thinking": NotRequired[Literal["low", "medium", "high"]],
+        "thinking": NotRequired[Literal["low", "medium", "high", "xhigh", "max"]],
+    },
+)
+
+
+MinimaxM4Input = TypedDict(
+    "MinimaxM4Input",
+    {
+        "prompt": str,
+        "imageUrls": NotRequired[list[str]],
+        "thinking": NotRequired[Literal["low", "medium", "high", "xhigh", "max"]],
     },
 )
 
@@ -4340,7 +4341,6 @@ TypedModelId = Literal[
     "claude-opus-4-8",
     "claude-opus-5",
     "claude-opus-5-5",
-    "claude-sonnet-4-5",
     "claude-sonnet-4-6",
     "claude-sonnet-5",
     "creatify-aurora",
@@ -4516,6 +4516,7 @@ TypedModelId = Literal[
     "minimax-h3-max-turbo",
     "minimax-m3",
     "minimax-m3.1-flash",
+    "minimax-m4",
     "minimax-music-v2",
     "minimax-music-v3",
     "mirelo-sfx-2.0-text-to-audio",
@@ -4639,7 +4640,6 @@ TextModelId = Literal[
     "claude-opus-4-8",
     "claude-opus-5",
     "claude-opus-5-5",
-    "claude-sonnet-4-5",
     "claude-sonnet-4-6",
     "claude-sonnet-5",
     "eleven-speech-to-text",
@@ -4677,6 +4677,7 @@ TextModelId = Literal[
     "minimax-h3-context-ir",
     "minimax-m3",
     "minimax-m3.1-flash",
+    "minimax-m4",
 ]
 """Text-generation (LLM) models — ``generate_text()``."""
 
@@ -4706,7 +4707,6 @@ ModelInputById = TypedDict(
         "claude-opus-4-8": ClaudeOpus48Input,
         "claude-opus-5": ClaudeOpus5Input,
         "claude-opus-5-5": ClaudeOpus55Input,
-        "claude-sonnet-4-5": ClaudeSonnet45Input,
         "claude-sonnet-4-6": ClaudeSonnet46Input,
         "claude-sonnet-5": ClaudeSonnet5Input,
         "creatify-aurora": CreatifyAuroraInput,
@@ -4882,6 +4882,7 @@ ModelInputById = TypedDict(
         "minimax-h3-max-turbo": MinimaxH3MaxTurboInput,
         "minimax-m3": MinimaxM3Input,
         "minimax-m3.1-flash": MinimaxM31FlashInput,
+        "minimax-m4": MinimaxM4Input,
         "minimax-music-v2": MinimaxMusicV2Input,
         "minimax-music-v3": MinimaxMusicV3Input,
         "mirelo-sfx-2.0-text-to-audio": MireloSfx20TextToAudioInput,
@@ -5008,7 +5009,6 @@ TextModelInputById = TypedDict(
         "claude-opus-4-8": ClaudeOpus48Input,
         "claude-opus-5": ClaudeOpus5Input,
         "claude-opus-5-5": ClaudeOpus55Input,
-        "claude-sonnet-4-5": ClaudeSonnet45Input,
         "claude-sonnet-4-6": ClaudeSonnet46Input,
         "claude-sonnet-5": ClaudeSonnet5Input,
         "eleven-speech-to-text": ElevenSpeechToTextInput,
@@ -5046,5 +5046,6 @@ TextModelInputById = TypedDict(
         "minimax-h3-context-ir": MinimaxH3ContextIrInput,
         "minimax-m3": MinimaxM3Input,
         "minimax-m3.1-flash": MinimaxM31FlashInput,
+        "minimax-m4": MinimaxM4Input,
     },
 )
