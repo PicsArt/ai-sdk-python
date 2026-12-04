@@ -51,7 +51,6 @@ __all__ = [
     "ElevenVoiceCreateInput",
     "ElevenVoiceDesignV2Input",
     "ElevenVoiceDesignV3Input",
-    "ElevenVoiceRemixInput",
     "ElevenlabsMusicV2Input",
     "ElevenlabsSfxInput",
     "Flux2FlexInput",
@@ -160,7 +159,6 @@ __all__ = [
     "KlingImage40Input",
     "KlingMotionControlInput",
     "KlingMotionControlV3Input",
-    "KlingMultiImageV21Input",
     "KlingO1ImageInput",
     "KlingT2aInput",
     "KlingV21ImageInput",
@@ -724,15 +722,6 @@ ElevenVoiceDesignV2Input = TypedDict(
 ElevenVoiceDesignV3Input = TypedDict(
     "ElevenVoiceDesignV3Input",
     {
-        "prompt": str,
-    },
-)
-
-
-ElevenVoiceRemixInput = TypedDict(
-    "ElevenVoiceRemixInput",
-    {
-        "voiceId": str,
         "prompt": str,
     },
 )
@@ -2167,19 +2156,6 @@ KlingMotionControlV3Input = TypedDict(
         "keepOriginalSound": NotRequired[Literal["yes", "no"]],
         "imageUrls": list[str],
         "videoUrl": str,
-    },
-)
-
-
-KlingMultiImageV21Input = TypedDict(
-    "KlingMultiImageV21Input",
-    {
-        "prompt": NotRequired[str],
-        "aspectRatio": NotRequired[Literal["16:9", "9:16", "1:1", "21:9", "4:3", "3:2", "2:3", "3:4"]],
-        "count": NotRequired[Literal[1, 2, 3, 4, 5, 6, 7, 8, 9]],
-        "imageUrls": list[str],
-        "sceneImage": NotRequired[str],
-        "styleImage": NotRequired[str],
     },
 )
 
@@ -4386,7 +4362,6 @@ TypedModelId = Literal[
     "eleven-voice-create",
     "eleven-voice-design-v2",
     "eleven-voice-design-v3",
-    "eleven-voice-remix",
     "elevenlabs-music-v2",
     "elevenlabs-sfx",
     "flux-2-flex",
@@ -4494,7 +4469,6 @@ TypedModelId = Literal[
     "kling-image-4.0",
     "kling-motion-control",
     "kling-motion-control-v3",
-    "kling-multi-image-v2-1",
     "kling-o1-image",
     "kling-t2a",
     "kling-v2-1-image",
@@ -4754,7 +4728,6 @@ ModelInputById = TypedDict(
         "eleven-voice-create": ElevenVoiceCreateInput,
         "eleven-voice-design-v2": ElevenVoiceDesignV2Input,
         "eleven-voice-design-v3": ElevenVoiceDesignV3Input,
-        "eleven-voice-remix": ElevenVoiceRemixInput,
         "elevenlabs-music-v2": ElevenlabsMusicV2Input,
         "elevenlabs-sfx": ElevenlabsSfxInput,
         "flux-2-flex": Flux2FlexInput,
@@ -4862,7 +4835,6 @@ ModelInputById = TypedDict(
         "kling-image-4.0": KlingImage40Input,
         "kling-motion-control": KlingMotionControlInput,
         "kling-motion-control-v3": KlingMotionControlV3Input,
-        "kling-multi-image-v2-1": KlingMultiImageV21Input,
         "kling-o1-image": KlingO1ImageInput,
         "kling-t2a": KlingT2aInput,
         "kling-v2-1-image": KlingV21ImageInput,
