@@ -136,6 +136,7 @@ __all__ = [
     "Happyhorse10VideoEditInput",
     "Happyhorse11R2vInput",
     "Happyhorse11T2vInput",
+    "HappywanInput",
     "HeygenTalkingPhotoInput",
     "HeygenVideo1Input",
     "HeygenVideoAvatarInput",
@@ -1868,6 +1869,26 @@ Happyhorse11T2vInput = TypedDict(
         "resolution": NotRequired[Literal["720P", "1080P"]],
         "duration": NotRequired[int],
         "startFrame": NotRequired[str],
+    },
+)
+
+
+HappywanInput = TypedDict(
+    "HappywanInput",
+    {
+        "prompt": NotRequired[str],
+        "taskType": NotRequired[Literal["auto", "reference", "edit", "extend"]],
+        "duration": NotRequired[Literal[-1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]],
+        "resolution": NotRequired[Literal["480P", "720P", "1080P"]],
+        "aspectRatio": NotRequired[Literal["adaptive", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"]],
+        "generateAudio": NotRequired[bool],
+        "startFrame": NotRequired[str],
+        "endFrame": NotRequired[str],
+        "imageUrls": NotRequired[list[str]],
+        "videoUrls": NotRequired[list[str]],
+        "audioUrls": NotRequired[list[str]],
+        "outputFormat": NotRequired[Literal["mp4", "mov"]],
+        "watermark": NotRequired[bool],
     },
 )
 
@@ -4483,6 +4504,7 @@ TypedModelId = Literal[
     "happyhorse-1.0-video-edit",
     "happyhorse-1.1-r2v",
     "happyhorse-1.1-t2v",
+    "happywan",
     "heygen-talking-photo",
     "heygen-video-1",
     "heygen-video-avatar",
@@ -4851,6 +4873,7 @@ ModelInputById = TypedDict(
         "happyhorse-1.0-video-edit": Happyhorse10VideoEditInput,
         "happyhorse-1.1-r2v": Happyhorse11R2vInput,
         "happyhorse-1.1-t2v": Happyhorse11T2vInput,
+        "happywan": HappywanInput,
         "heygen-talking-photo": HeygenTalkingPhotoInput,
         "heygen-video-1": HeygenVideo1Input,
         "heygen-video-avatar": HeygenVideoAvatarInput,
