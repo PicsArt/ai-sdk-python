@@ -56,6 +56,7 @@ __all__ = [
     "Flux2MaxInput",
     "Flux2ProInput",
     "Flux31ImageInput",
+    "Flux31VideoInput",
     "Flux3ImageInput",
     "Flux3ImageKleinInput",
     "Flux3MaxInput",
@@ -877,6 +878,23 @@ Flux31ImageInput = TypedDict(
         "boundingBoxes": NotRequired[list[Flux31ImageBoundingBoxes]],
         "grounding": NotRequired[Literal["auto", "force", "off"]],
         "outputFormat": NotRequired[Literal["jpeg", "png"]],
+        "safetyTolerance": NotRequired[float],
+    },
+)
+
+
+Flux31VideoInput = TypedDict(
+    "Flux31VideoInput",
+    {
+        "prompt": str,
+        "mode": NotRequired[Literal["quality", "fast"]],
+        "aspectRatio": NotRequired[Literal["auto", "21:9", "2:1", "16:9", "4:3", "1:1", "3:4", "9:16", "9:21"]],
+        "resolution": NotRequired[Literal["hd", "fhd", "qhd", "uhd"]],
+        "duration": NotRequired[Literal["auto", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]],
+        "startFrame": NotRequired[str],
+        "imageUrls": NotRequired[list[str]],
+        "videoUrls": NotRequired[list[str]],
+        "audioUrls": NotRequired[list[str]],
         "safetyTolerance": NotRequired[float],
     },
 )
@@ -4450,6 +4468,7 @@ TypedModelId = Literal[
     "flux-3-max-keyframes",
     "flux-3-video",
     "flux-3.1-image",
+    "flux-3.1-video",
     "flux-kontext-max",
     "flux-kontext-pro",
     "flux-lip-sync",
@@ -4820,6 +4839,7 @@ ModelInputById = TypedDict(
         "flux-3-max-keyframes": Flux3MaxKeyframesInput,
         "flux-3-video": Flux3VideoInput,
         "flux-3.1-image": Flux31ImageInput,
+        "flux-3.1-video": Flux31VideoInput,
         "flux-kontext-max": FluxKontextMaxInput,
         "flux-kontext-pro": FluxKontextProInput,
         "flux-lip-sync": FluxLipSyncInput,
