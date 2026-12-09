@@ -1273,13 +1273,16 @@ GeminiNanoBanana21Input = TypedDict(
 GeminiNanoBanana3Input = TypedDict(
     "GeminiNanoBanana3Input",
     {
-        "prompt": str,
+        "prompt": NotRequired[str],
         "aspectRatio": NotRequired[Literal["1:1", "16:9", "9:16", "3:4", "4:3", "3:2", "2:3", "4:5", "5:4", "4:1", "1:4", "8:1", "1:8", "21:9", "auto"]],
         "resolution": NotRequired[Literal["1K", "2K", "4K", "8K"]],
         "count": NotRequired[Literal[1, 2, 4, 6, 8, 10]],
         "seed": NotRequired[int],
         "thinkingLevel": NotRequired[Literal["minimal", "medium", "high"]],
         "imageUrls": NotRequired[list[str]],
+        "maskUrl": NotRequired[str],
+        "task": NotRequired[Literal["auto", "upscale", "svg_layering"]],
+        "background": NotRequired[Literal["auto", "transparent", "opaque"]],
     },
 )
 
