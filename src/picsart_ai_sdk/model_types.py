@@ -194,6 +194,7 @@ __all__ = [
     "Lyria35Input",
     "Lyria3ClipInput",
     "Lyria3ProInput",
+    "Magi2Input",
     "Mammoth1Input",
     "MinimaxH3ContextIrInput",
     "MinimaxH3HighspeedInput",
@@ -2721,6 +2722,25 @@ Lyria35Input = TypedDict(
 )
 
 
+Magi2Input = TypedDict(
+    "Magi2Input",
+    {
+        "prompt": str,
+        "duration": NotRequired[Literal[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]],
+        "resolution": NotRequired[Literal["1080p"]],
+        "aspectRatio": NotRequired[Literal["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"]],
+        "generateAudio": NotRequired[bool],
+        "enhancePrompt": NotRequired[bool],
+        "startFrame": NotRequired[str],
+        "endFrame": NotRequired[str],
+        "imageUrls": NotRequired[list[str]],
+        "videoUrls": NotRequired[list[str]],
+        "audioUrls": NotRequired[list[str]],
+        "seed": NotRequired[int],
+    },
+)
+
+
 Mammoth1Input = TypedDict(
     "Mammoth1Input",
     {
@@ -4603,6 +4623,7 @@ TypedModelId = Literal[
     "lyria-3-clip",
     "lyria-3-pro",
     "lyria-3.5",
+    "magi-2",
     "mammoth-1",
     "minimax-h3",
     "minimax-h3-context-ir",
@@ -4974,6 +4995,7 @@ ModelInputById = TypedDict(
         "lyria-3-clip": Lyria3ClipInput,
         "lyria-3-pro": Lyria3ProInput,
         "lyria-3.5": Lyria35Input,
+        "magi-2": Magi2Input,
         "mammoth-1": Mammoth1Input,
         "minimax-h3": MinimaxH3Input,
         "minimax-h3-context-ir": MinimaxH3ContextIrInput,
