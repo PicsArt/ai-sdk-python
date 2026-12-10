@@ -100,8 +100,6 @@ __all__ = [
     "Gpt56LunaInput",
     "Gpt56SolInput",
     "Gpt56TerraInput",
-    "Gpt5Input",
-    "Gpt5MiniInput",
     "Gpt61SolInput",
     "Gpt61TerraInput",
     "Gpt62AstraInput",
@@ -1365,26 +1363,6 @@ Gpt4oMiniInput = TypedDict(
     {
         "prompt": str,
         "imageUrls": NotRequired[list[str]],
-    },
-)
-
-
-Gpt5Input = TypedDict(
-    "Gpt5Input",
-    {
-        "prompt": str,
-        "imageUrls": NotRequired[list[str]],
-        "thinking": NotRequired[Literal["off", "low", "medium", "high"]],
-    },
-)
-
-
-Gpt5MiniInput = TypedDict(
-    "Gpt5MiniInput",
-    {
-        "prompt": str,
-        "imageUrls": NotRequired[list[str]],
-        "thinking": NotRequired[Literal["off", "low", "medium", "high"]],
     },
 )
 
@@ -4524,8 +4502,6 @@ TypedModelId = Literal[
     "gpt-4.1-nano",
     "gpt-4o",
     "gpt-4o-mini",
-    "gpt-5",
-    "gpt-5-mini",
     "gpt-5.1",
     "gpt-5.2",
     "gpt-5.5",
@@ -4779,8 +4755,6 @@ TextModelId = Literal[
     "gpt-4.1-nano",
     "gpt-4o",
     "gpt-4o-mini",
-    "gpt-5",
-    "gpt-5-mini",
     "gpt-5.1",
     "gpt-5.2",
     "gpt-5.5",
@@ -4896,8 +4870,6 @@ ModelInputById = TypedDict(
         "gpt-4.1-nano": Gpt41NanoInput,
         "gpt-4o": Gpt4oInput,
         "gpt-4o-mini": Gpt4oMiniInput,
-        "gpt-5": Gpt5Input,
-        "gpt-5-mini": Gpt5MiniInput,
         "gpt-5.1": Gpt51Input,
         "gpt-5.2": Gpt52Input,
         "gpt-5.5": Gpt55Input,
@@ -5154,8 +5126,6 @@ TextModelInputById = TypedDict(
         "gpt-4.1-nano": Gpt41NanoInput,
         "gpt-4o": Gpt4oInput,
         "gpt-4o-mini": Gpt4oMiniInput,
-        "gpt-5": Gpt5Input,
-        "gpt-5-mini": Gpt5MiniInput,
         "gpt-5.1": Gpt51Input,
         "gpt-5.2": Gpt52Input,
         "gpt-5.5": Gpt55Input,
