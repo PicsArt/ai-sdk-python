@@ -169,6 +169,8 @@ __all__ = [
     "KlingV3Input",
     "KlingV3OmniInput",
     "KlingV3TurboInput",
+    "KlingV45PreviewDraftFinalInput",
+    "KlingV45PreviewInput",
     "KlingV4FlashInput",
     "KlingV4FlashOmniInput",
     "KlingV4Input",
@@ -2397,6 +2399,35 @@ KlingV4Input = TypedDict(
 )
 
 
+KlingV45PreviewInput = TypedDict(
+    "KlingV45PreviewInput",
+    {
+        "prompt": str,
+        "aspectRatio": NotRequired[Literal["16:9", "9:16", "1:1", "21:9", "4:3", "3:4"]],
+        "duration": NotRequired[int],
+        "resolution": NotRequired[Literal["480p", "1080p"]],
+        "startFrame": NotRequired[str],
+        "endFrame": NotRequired[str],
+    },
+)
+
+
+KlingV45PreviewDraftFinalDraftTask = TypedDict(
+    "KlingV45PreviewDraftFinalDraftTask",
+    {
+        "id": str,
+    },
+)
+
+
+KlingV45PreviewDraftFinalInput = TypedDict(
+    "KlingV45PreviewDraftFinalInput",
+    {
+        "draftTask": KlingV45PreviewDraftFinalDraftTask,
+    },
+)
+
+
 KlingV4FlashInput = TypedDict(
     "KlingV4FlashInput",
     {
@@ -4577,6 +4608,8 @@ TypedModelId = Literal[
     "kling-v3-omni",
     "kling-v3-turbo",
     "kling-v4",
+    "kling-v4-5-preview",
+    "kling-v4-5-preview-draft-final",
     "kling-v4-flash",
     "kling-v4-flash-omni",
     "kling-v4-omni",
@@ -4945,6 +4978,8 @@ ModelInputById = TypedDict(
         "kling-v3-omni": KlingV3OmniInput,
         "kling-v3-turbo": KlingV3TurboInput,
         "kling-v4": KlingV4Input,
+        "kling-v4-5-preview": KlingV45PreviewInput,
+        "kling-v4-5-preview-draft-final": KlingV45PreviewDraftFinalInput,
         "kling-v4-flash": KlingV4FlashInput,
         "kling-v4-flash-omni": KlingV4FlashOmniInput,
         "kling-v4-omni": KlingV4OmniInput,
