@@ -104,6 +104,7 @@ __all__ = [
     "Gpt61TerraInput",
     "Gpt62AstraInput",
     "Gpt62SolInput",
+    "Gpt63AstraInput",
     "Gpt6AstraInput",
     "Gpt6LunaDecisionsInput",
     "Gpt6LunaInput",
@@ -1512,6 +1513,16 @@ Gpt62AstraInput = TypedDict(
 
 Gpt62SolInput = TypedDict(
     "Gpt62SolInput",
+    {
+        "prompt": str,
+        "imageUrls": NotRequired[list[str]],
+        "thinking": NotRequired[Literal["off", "low", "medium", "high", "xhigh"]],
+    },
+)
+
+
+Gpt63AstraInput = TypedDict(
+    "Gpt63AstraInput",
     {
         "prompt": str,
         "imageUrls": NotRequired[list[str]],
@@ -4539,6 +4550,7 @@ TypedModelId = Literal[
     "gpt-6.1-terra",
     "gpt-6.2-astra",
     "gpt-6.2-sol",
+    "gpt-6.3-astra",
     "gpt-image-1",
     "gpt-image-1.5",
     "gpt-image-2",
@@ -4792,6 +4804,7 @@ TextModelId = Literal[
     "gpt-6.1-terra",
     "gpt-6.2-astra",
     "gpt-6.2-sol",
+    "gpt-6.3-astra",
     "grok-4.7",
     "kimi-k3",
     "kimi-k3.1-pro",
@@ -4908,6 +4921,7 @@ ModelInputById = TypedDict(
         "gpt-6.1-terra": Gpt61TerraInput,
         "gpt-6.2-astra": Gpt62AstraInput,
         "gpt-6.2-sol": Gpt62SolInput,
+        "gpt-6.3-astra": Gpt63AstraInput,
         "gpt-image-1": GptImage1Input,
         "gpt-image-1.5": GptImage15Input,
         "gpt-image-2": GptImage2Input,
@@ -5164,6 +5178,7 @@ TextModelInputById = TypedDict(
         "gpt-6.1-terra": Gpt61TerraInput,
         "gpt-6.2-astra": Gpt62AstraInput,
         "gpt-6.2-sol": Gpt62SolInput,
+        "gpt-6.3-astra": Gpt63AstraInput,
         "grok-4.7": Grok47Input,
         "kimi-k3": KimiK3Input,
         "kimi-k3.1-pro": KimiK31ProInput,
