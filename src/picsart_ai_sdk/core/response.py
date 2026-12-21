@@ -1,5 +1,5 @@
 """Result helpers the v7 runtime uses — port of ``src/core/response.ts`` (``throwIfErrorResult``,
-``toCompletedStatus``, ``isSeedanceDraftTask``)."""
+``toCompletedStatus``, ``isDraftTask``)."""
 
 from __future__ import annotations
 
@@ -10,15 +10,23 @@ from .js import is_number, js_string, nullish, truthy
 from .workflow import CreditUsage, WorkflowJobHandle, WorkflowStatusResult
 
 
-class SeedanceDraftTask(TypedDict):
+class DraftTask(TypedDict):
+    """A draft reference, as the worker issues it: pass it back unchanged as ``params.draftTask`` to the same model
+    to render the final video. Seedance 2.5 (final at 1080p or 4K, valid 7 days) and Kling 4.5 Preview (final at
+    1080p, valid 14 days)."""
+
     id: str
+
+
+SeedanceDraftTask = DraftTask
+"""Deprecated: use :class:`DraftTask`, the same reference, now for every model with Draft mode."""
 
 
 class GenerateResultItemMetadata(TypedDict, total=False):
     exploreImageId: str
     generatedVoiceId: str
     lastFrameUrl: str
-    draftTask: SeedanceDraftTask
+    draftTask: DraftTask
 
 
 def throw_if_error_result(result: object, model_name: str) -> None:
@@ -48,5 +56,5 @@ def to_completed_status(
     return WorkflowStatusResult(handle=handle, status="COMPLETED", result=result, raw=raw, usage=usage)
 
 
-def is_seedance_draft_task(value: object) -> bool:
+def is_draft_task(value: object) -> bool:
     return isinstance(value, dict) and isinstance(value.get("id"), str)

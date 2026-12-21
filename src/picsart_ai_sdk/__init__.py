@@ -90,7 +90,7 @@ from .core.descriptors.types import (
 )
 from .core.errors import ApiError, ApiErrorCode
 from .core.model_registry import find_model, get_model
-from .core.response import GenerateResultItemMetadata, SeedanceDraftTask
+from .core.response import DraftTask, GenerateResultItemMetadata, SeedanceDraftTask
 from .core.types import AvatarOption, GenerationMode, ModelDefinition, ParamOption, ReleaseTag, VoiceOption
 from .core.visibility import DEFAULT_VISIBLE_RELEASES, is_visible_for_releases, release_of
 from .core.workflow import (
@@ -141,6 +141,7 @@ __all__ = [
     "CreditUsage",
     "DEFAULT_VISIBLE_RELEASES",
     "DeepLinkResult",
+    "DraftTask",
     "DriveClient",
     "DriveConfig",
     "DriveFileDetails",

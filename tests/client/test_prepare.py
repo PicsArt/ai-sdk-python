@@ -12,7 +12,7 @@ from picsart_ai_sdk.client.prepare import (
 from picsart_ai_sdk.client.types import GenerateResultItem
 from picsart_ai_sdk.core.errors import ApiError
 from picsart_ai_sdk.core.js import js_string, truthy
-from picsart_ai_sdk.core.response import is_seedance_draft_task, throw_if_error_result, to_completed_status
+from picsart_ai_sdk.core.response import is_draft_task, throw_if_error_result, to_completed_status
 from picsart_ai_sdk.core.workflow import WorkflowJobHandle
 
 
@@ -139,4 +139,4 @@ def test_js_helpers() -> None:
         "1,",
         "[object Object]",
     ]
-    assert is_seedance_draft_task({"id": "d"}) and not is_seedance_draft_task({"id": 1})
+    assert is_draft_task({"id": "d"}) and not is_draft_task({"id": 1})

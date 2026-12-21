@@ -21,7 +21,7 @@ from urllib.parse import quote
 import httpx
 
 from ..core.js import js_json_dumps, js_json_parse, js_prop, js_string, js_to_number, js_trim, truthy
-from ..core.response import is_seedance_draft_task
+from ..core.response import is_draft_task
 from .drive_naming import (
     AppType,
     GenerationProvenance,
@@ -192,7 +192,7 @@ def _parse_json_attr(raw: str | None) -> dict[str, Any] | None:
 def _parse_draft_info(attrs: Mapping[str, str]) -> dict[str, Any]:
     """The draft fields of a saved Seedance 2.5 draft; empty for any other file or an incomplete reference."""
     draft_task = _parse_json_attr(attrs.get(DRAFT_TASK_ATTR))
-    if not is_seedance_draft_task(draft_task):
+    if not is_draft_task(draft_task):
         return {}
     info: dict[str, Any] = {"draft_task": {"id": draft_task["id"]}}  # type: ignore[index]
     if attrs.get(DRAFT_EXPIRES_AT_ATTR):
