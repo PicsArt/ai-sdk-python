@@ -219,6 +219,7 @@ __all__ = [
     "MireloSfx20VideoToAudioInput",
     "MireloSfx20VideoToVideoInput",
     "ModelInputById",
+    "Moge3Input",
     "MuseImage10Input",
     "MuseImage20Input",
     "MuseVideo20Input",
@@ -282,6 +283,7 @@ __all__ = [
     "RunwayGen45Input",
     "RunwayGen4AlephInput",
     "RunwayGen4RefInput",
+    "Sam33dObjectsInput",
     "Sam3VideoInput",
     "SeedAudio10Input",
     "SeedAudio10MultilingualInput",
@@ -3105,6 +3107,21 @@ MireloSfx20VideoToVideoInput = TypedDict(
 )
 
 
+Moge3Input = TypedDict(
+    "Moge3Input",
+    {
+        "imageUrls": list[str],
+        "resolutionLevel": NotRequired[int],
+        "refinementSteps": NotRequired[int],
+        "fovX": NotRequired[int],
+        "applyMask": NotRequired[bool],
+        "edgeThreshold": NotRequired[float],
+        "exportGlb": NotRequired[bool],
+        "exportPly": NotRequired[bool],
+    },
+)
+
+
 MuseImage10Input = TypedDict(
     "MuseImage10Input",
     {
@@ -3259,7 +3276,7 @@ PicsartVideoFiregoatInput = TypedDict(
         "imageUrls": NotRequired[list[str]],
         "videoUrls": NotRequired[list[str]],
         "audioUrls": NotRequired[list[str]],
-        "resolution": NotRequired[Literal["480P", "720P", "768P", "1080P"]],
+        "resolution": NotRequired[Literal["480P", "768P", "1080P"]],
         "duration": NotRequired[int],
         "aspectRatio": NotRequired[Literal["auto", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"]],
         "promptExpansionMode": NotRequired[Literal["none", "balanced", "quality"]],
@@ -3276,7 +3293,7 @@ PicsartVideoFiregoatTurboInput = TypedDict(
         "imageUrls": NotRequired[list[str]],
         "videoUrls": NotRequired[list[str]],
         "audioUrls": NotRequired[list[str]],
-        "resolution": NotRequired[Literal["480P", "720P", "768P", "1080P"]],
+        "resolution": NotRequired[Literal["480P", "768P", "1080P"]],
         "duration": NotRequired[int],
         "aspectRatio": NotRequired[Literal["auto", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"]],
         "promptExpansionMode": NotRequired[Literal["none", "balanced", "quality"]],
@@ -3829,6 +3846,45 @@ RunwayGen45Input = TypedDict(
         "duration": NotRequired[Literal[5, 8, 10]],
         "aspectRatio": NotRequired[Literal["16:9", "9:16"]],
         "imageUrls": NotRequired[list[str]],
+    },
+)
+
+
+Sam33dObjectsPointPrompts = TypedDict(
+    "Sam33dObjectsPointPrompts",
+    {
+        "x": int,
+        "y": int,
+        "label": Literal[1, 0],
+        "objectId": NotRequired[int],
+    },
+)
+
+
+Sam33dObjectsBoxPrompts = TypedDict(
+    "Sam33dObjectsBoxPrompts",
+    {
+        "xMin": int,
+        "yMin": int,
+        "xMax": int,
+        "yMax": int,
+        "objectId": NotRequired[int],
+    },
+)
+
+
+Sam33dObjectsInput = TypedDict(
+    "Sam33dObjectsInput",
+    {
+        "imageUrls": list[str],
+        "prompt": NotRequired[str],
+        "maskUrls": NotRequired[list[str]],
+        "pointPrompts": NotRequired[list[Sam33dObjectsPointPrompts]],
+        "boxPrompts": NotRequired[list[Sam33dObjectsBoxPrompts]],
+        "detectionThreshold": NotRequired[float],
+        "texturedGlb": NotRequired[bool],
+        "pointmapUrl": NotRequired[str],
+        "seed": NotRequired[int],
     },
 )
 
@@ -4850,6 +4906,7 @@ TypedModelId = Literal[
     "mirelo-sfx-2.0-text-to-audio",
     "mirelo-sfx-2.0-video-to-audio",
     "mirelo-sfx-2.0-video-to-video",
+    "moge-3",
     "muse-image-1.0",
     "muse-image-2.0",
     "muse-video-2.0",
@@ -4913,6 +4970,7 @@ TypedModelId = Literal[
     "runway-gen4-aleph",
     "runway-gen4-ref",
     "runway-gen4.5",
+    "sam-3-3d-objects",
     "sam-3-video",
     "seed-audio-1.0",
     "seed-audio-1.0-multilingual",
@@ -5025,6 +5083,8 @@ JsonModelId = Literal[
     "gemini-decision-2",
     "gpt-6-luna-decisions",
     "mammoth-1",
+    "moge-3",
+    "sam-3-3d-objects",
     "typesafe-evaluate",
 ]
 """Structured-output (json-mode) models — ``run()``."""
@@ -5234,6 +5294,7 @@ ModelInputById = TypedDict(
         "mirelo-sfx-2.0-text-to-audio": MireloSfx20TextToAudioInput,
         "mirelo-sfx-2.0-video-to-audio": MireloSfx20VideoToAudioInput,
         "mirelo-sfx-2.0-video-to-video": MireloSfx20VideoToVideoInput,
+        "moge-3": Moge3Input,
         "muse-image-1.0": MuseImage10Input,
         "muse-image-2.0": MuseImage20Input,
         "muse-video-2.0": MuseVideo20Input,
@@ -5297,6 +5358,7 @@ ModelInputById = TypedDict(
         "runway-gen4-aleph": RunwayGen4AlephInput,
         "runway-gen4-ref": RunwayGen4RefInput,
         "runway-gen4.5": RunwayGen45Input,
+        "sam-3-3d-objects": Sam33dObjectsInput,
         "sam-3-video": Sam3VideoInput,
         "seed-audio-1.0": SeedAudio10Input,
         "seed-audio-1.0-multilingual": SeedAudio10MultilingualInput,
