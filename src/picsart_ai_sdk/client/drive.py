@@ -37,10 +37,9 @@ UserReaction = Literal["like", "dislike"]
 ResourceType = Literal["PHOTO", "VIDEO", "AUDIO"]
 
 USER_REACTION_ATTR = "userReaction"
-# Attributes the seedance worker stamps on a saved Seedance 2.5 draft: its signed reference (JSON) and when
-# the vendor drops it (ISO time). Namespaced like every custom Drive attribute (`namespace~name`).
-DRAFT_TASK_ATTR = "seedance~draftTask"
-DRAFT_EXPIRES_AT_ATTR = "seedance~draftExpiresAt"
+# Namespaces of the workers that stamp a saved draft: `<namespace>~draftTask` is its reference (JSON),
+# `<namespace>~draftExpiresAt` when the vendor drops it (ISO time).
+DRAFT_ATTR_NAMESPACES = ("seedance", "kling")
 
 # ── result types ─────────────────────────────────────────────────────
 
@@ -71,8 +70,9 @@ class DriveMediaItem:
 
 @dataclass(frozen=True)
 class DriveFileDetails:
-    """A media item with its generation metadata. ``draft_task`` / ``draft_expires_at`` mark a saved Seedance 2.5
-    draft: pass ``draft_task`` unchanged as the final's ``draftTask`` param until ``draft_expires_at``."""
+    """A media item with its generation metadata. ``draft_task`` / ``draft_expires_at`` mark a saved draft
+    (Seedance 2.5, Kling 4.5): pass ``draft_task`` unchanged as the final's ``draftTask`` param until
+    ``draft_expires_at``."""
 
     uid: str
     url: str
@@ -190,14 +190,17 @@ def _parse_json_attr(raw: str | None) -> dict[str, Any] | None:
 
 
 def _parse_draft_info(attrs: Mapping[str, str]) -> dict[str, Any]:
-    """The draft fields of a saved Seedance 2.5 draft; empty for any other file or an incomplete reference."""
-    draft_task = _parse_json_attr(attrs.get(DRAFT_TASK_ATTR))
-    if not is_draft_task(draft_task):
-        return {}
-    info: dict[str, Any] = {"draft_task": {"id": draft_task["id"]}}  # type: ignore[index]
-    if attrs.get(DRAFT_EXPIRES_AT_ATTR):
-        info["draft_expires_at"] = attrs[DRAFT_EXPIRES_AT_ATTR]
-    return info
+    """The draft fields of a saved draft; empty for any other file or an incomplete reference."""
+    for namespace in DRAFT_ATTR_NAMESPACES:
+        draft_task = _parse_json_attr(attrs.get(f"{namespace}~draftTask"))
+        if not is_draft_task(draft_task):
+            continue
+        info: dict[str, Any] = {"draft_task": {"id": draft_task["id"]}}  # type: ignore[index]
+        expires_at = attrs.get(f"{namespace}~draftExpiresAt")
+        if expires_at:
+            info["draft_expires_at"] = expires_at
+        return info
+    return {}
 
 
 def _parse_reaction(value: str | None) -> UserReaction | None:

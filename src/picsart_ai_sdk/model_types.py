@@ -85,6 +85,7 @@ __all__ = [
     "Gemini4CarbonInput",
     "Gemini4NeonInput",
     "GeminiDecision1Input",
+    "GeminiDecision2Input",
     "GeminiNanoBanana21Input",
     "GeminiNanoBanana3Input",
     "GeminiOmni11FlashPreviewInput",
@@ -170,7 +171,7 @@ __all__ = [
     "KlingV3Input",
     "KlingV3OmniInput",
     "KlingV3TurboInput",
-    "KlingV45Input",
+    "KlingV45PreviewInput",
     "KlingV4FlashInput",
     "KlingV4FlashOmniInput",
     "KlingV4Input",
@@ -219,6 +220,8 @@ __all__ = [
     "MireloSfx20VideoToVideoInput",
     "ModelInputById",
     "MuseImage10Input",
+    "MuseImage20Input",
+    "MuseVideo20Input",
     "OviInput",
     "PicsartChangeBgInput",
     "PicsartEnhanceInput",
@@ -230,6 +233,8 @@ __all__ = [
     "PicsartQwenMakeupInput",
     "PicsartSanaSprintV1Input",
     "PicsartSodV82Input",
+    "PicsartVideoFiregoatInput",
+    "PicsartVideoFiregoatTurboInput",
     "PicsartVideographyInput",
     "PixverseC1FusionInput",
     "PixverseC1ImageInput",
@@ -237,6 +242,8 @@ __all__ = [
     "PixverseV6FusionInput",
     "PixverseV6ImageInput",
     "PixverseV6Input",
+    "PixverseV7FusionInput",
+    "PixverseV7Input",
     "QwenAudio31TtsFlashInput",
     "QwenAudio31TtsNextInput",
     "QwenImage2Input",
@@ -300,6 +307,8 @@ __all__ = [
     "Seedance25WithoutModerationInput",
     "Seedance25WithoutModerationVideoEditInput",
     "Seedance25WithoutModerationVideoExtendInput",
+    "Seedance26FlashInput",
+    "Seedance26Input",
     "SeedanceI2vInput",
     "Seedream40Input",
     "Seedream45Input",
@@ -310,9 +319,12 @@ __all__ = [
     "Seedream55Input",
     "TextModelId",
     "TextModelInputById",
+    "TopazImageEnhanceGenInput",
+    "TopazImageEnhanceInput",
     "TopazUpscaleImageGenerativeInput",
     "TopazUpscaleImageInput",
     "TopazUpscaleVideoInput",
+    "TopazVideoEnhanceInput",
     "TypedModelId",
     "TypesafeEvaluateInput",
     "VeedFabricV1FastInput",
@@ -1257,6 +1269,26 @@ GeminiDecision1Input = TypedDict(
 )
 
 
+GeminiDecision2QuestionsValue = TypedDict(
+    "GeminiDecision2QuestionsValue",
+    {
+        "type": Literal["noul", "choice", "score"],
+        "instructions": str,
+        "criteria": NotRequired[object],
+    },
+)
+
+
+GeminiDecision2Input = TypedDict(
+    "GeminiDecision2Input",
+    {
+        "input": str,
+        "imageUrls": NotRequired[list[str]],
+        "questions": dict[str, GeminiDecision2QuestionsValue],
+    },
+)
+
+
 GeminiNanoBanana21Input = TypedDict(
     "GeminiNanoBanana21Input",
     {
@@ -1912,7 +1944,7 @@ HappywanPrimeInput = TypedDict(
         "prompt": NotRequired[str],
         "taskType": NotRequired[Literal["auto", "reference", "edit", "extend"]],
         "duration": NotRequired[Literal[-1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]],
-        "resolution": NotRequired[Literal["480P", "720P", "1080P"]],
+        "resolution": NotRequired[Literal["480P", "720P", "1080P", "4K", "4K-HDR"]],
         "aspectRatio": NotRequired[Literal["adaptive", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"]],
         "generateAudio": NotRequired[bool],
         "startFrame": NotRequired[str],
@@ -2409,16 +2441,16 @@ KlingV4Input = TypedDict(
 )
 
 
-KlingV45DraftTask = TypedDict(
-    "KlingV45DraftTask",
+KlingV45PreviewDraftTask = TypedDict(
+    "KlingV45PreviewDraftTask",
     {
         "id": str,
     },
 )
 
 
-KlingV45Input = TypedDict(
-    "KlingV45Input",
+KlingV45PreviewInput = TypedDict(
+    "KlingV45PreviewInput",
     {
         "prompt": NotRequired[str],
         "aspectRatio": NotRequired[Literal["16:9", "9:16", "1:1", "21:9", "4:3", "3:4", "adaptive"]],
@@ -2426,7 +2458,8 @@ KlingV45Input = TypedDict(
         "resolution": NotRequired[Literal["480p", "1080p"]],
         "startFrame": NotRequired[str],
         "endFrame": NotRequired[str],
-        "draftTask": NotRequired[KlingV45DraftTask],
+        "draft": NotRequired[bool],
+        "draftTask": NotRequired[KlingV45PreviewDraftTask],
     },
 )
 
@@ -3089,6 +3122,33 @@ MuseImage10Input = TypedDict(
 )
 
 
+MuseImage20Input = TypedDict(
+    "MuseImage20Input",
+    {
+        "prompt": str,
+        "aspectRatio": NotRequired[Literal["auto", "1:1", "3:2", "2:3", "16:9", "9:16", "4:3", "3:4", "21:9"]],
+        "reasoningStrength": NotRequired[Literal["low", "high"]],
+        "outputFormat": NotRequired[Literal["webp", "png", "jpeg"]],
+        "count": NotRequired[Literal[1, 2, 4, 6, 8, 10]],
+        "imageUrls": NotRequired[list[str]],
+    },
+)
+
+
+MuseVideo20Input = TypedDict(
+    "MuseVideo20Input",
+    {
+        "prompt": str,
+        "duration": NotRequired[Literal[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]],
+        "aspectRatio": NotRequired[Literal["16:9", "9:16", "4:3", "3:4", "1:1", "21:9", "auto"]],
+        "imageUrls": NotRequired[list[str]],
+        "videoUrls": NotRequired[list[str]],
+        "audioUrls": NotRequired[list[str]],
+        "videoUrl": NotRequired[str],
+    },
+)
+
+
 OviInput = TypedDict(
     "OviInput",
     {
@@ -3190,6 +3250,40 @@ PicsartSodV82Input = TypedDict(
 )
 
 
+PicsartVideoFiregoatInput = TypedDict(
+    "PicsartVideoFiregoatInput",
+    {
+        "prompt": str,
+        "startFrame": NotRequired[str],
+        "endFrame": NotRequired[str],
+        "imageUrls": NotRequired[list[str]],
+        "videoUrls": NotRequired[list[str]],
+        "audioUrls": NotRequired[list[str]],
+        "resolution": NotRequired[Literal["480P", "720P", "768P", "1080P"]],
+        "duration": NotRequired[int],
+        "aspectRatio": NotRequired[Literal["auto", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"]],
+        "promptExpansionMode": NotRequired[Literal["none", "balanced", "quality"]],
+    },
+)
+
+
+PicsartVideoFiregoatTurboInput = TypedDict(
+    "PicsartVideoFiregoatTurboInput",
+    {
+        "prompt": str,
+        "startFrame": NotRequired[str],
+        "endFrame": NotRequired[str],
+        "imageUrls": NotRequired[list[str]],
+        "videoUrls": NotRequired[list[str]],
+        "audioUrls": NotRequired[list[str]],
+        "resolution": NotRequired[Literal["480P", "720P", "768P", "1080P"]],
+        "duration": NotRequired[int],
+        "aspectRatio": NotRequired[Literal["auto", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"]],
+        "promptExpansionMode": NotRequired[Literal["none", "balanced", "quality"]],
+    },
+)
+
+
 PicsartVideographyInput = TypedDict(
     "PicsartVideographyInput",
     {
@@ -3268,6 +3362,34 @@ PixverseV6ImageInput = TypedDict(
         "duration": NotRequired[int],
         "generateAudio": NotRequired[bool],
         "imageUrls": list[str],
+    },
+)
+
+
+PixverseV7Input = TypedDict(
+    "PixverseV7Input",
+    {
+        "prompt": str,
+        "quality": NotRequired[Literal["480p", "720p", "1080p", "2k"]],
+        "duration": NotRequired[int],
+        "generateAudio": NotRequired[bool],
+        "aspectRatio": NotRequired[Literal["16:9", "4:3", "1:1", "3:4", "9:16", "2:3", "3:2", "21:9"]],
+        "startFrame": NotRequired[str],
+    },
+)
+
+
+PixverseV7FusionInput = TypedDict(
+    "PixverseV7FusionInput",
+    {
+        "prompt": str,
+        "quality": NotRequired[Literal["480p", "720p", "1080p", "2k"]],
+        "duration": NotRequired[int],
+        "generateAudio": NotRequired[bool],
+        "aspectRatio": NotRequired[Literal["16:9", "4:3", "1:1", "3:4", "9:16", "2:3", "3:2", "21:9", "auto"]],
+        "imageUrls": NotRequired[list[str]],
+        "videoUrls": NotRequired[list[str]],
+        "audioUrls": NotRequired[list[str]],
     },
 )
 
@@ -4139,6 +4261,48 @@ Seedance25WithoutModerationVideoExtendInput = TypedDict(
 )
 
 
+Seedance26Input = TypedDict(
+    "Seedance26Input",
+    {
+        "prompt": NotRequired[str],
+        "aspectRatio": NotRequired[Literal["16:9", "9:16", "1:1", "4:3", "3:4", "21:9", "adaptive"]],
+        "resolution": NotRequired[Literal["720p", "1080p", "4k"]],
+        "duration": NotRequired[Literal[-1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]],
+        "generateAudio": NotRequired[bool],
+        "returnLastFrame": NotRequired[bool],
+        "outputFormat": NotRequired[Literal["mp4", "mov"]],
+        "colorDepth": NotRequired[Literal["10bit", "8bit"]],
+        "omniReferenceTaskType": NotRequired[Literal["auto", "reference", "edit", "extend"]],
+        "imageUrls": NotRequired[list[str]],
+        "videoUrls": NotRequired[list[str]],
+        "audioUrls": NotRequired[list[str]],
+        "startFrame": NotRequired[str],
+        "endFrame": NotRequired[str],
+    },
+)
+
+
+Seedance26FlashInput = TypedDict(
+    "Seedance26FlashInput",
+    {
+        "prompt": NotRequired[str],
+        "aspectRatio": NotRequired[Literal["16:9", "9:16", "1:1", "4:3", "3:4", "21:9", "adaptive"]],
+        "resolution": NotRequired[Literal["720p", "1080p"]],
+        "duration": NotRequired[Literal[-1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]],
+        "generateAudio": NotRequired[bool],
+        "returnLastFrame": NotRequired[bool],
+        "outputFormat": NotRequired[Literal["mp4", "mov"]],
+        "colorDepth": NotRequired[Literal["10bit", "8bit"]],
+        "omniReferenceTaskType": NotRequired[Literal["auto", "reference", "edit", "extend"]],
+        "imageUrls": NotRequired[list[str]],
+        "videoUrls": NotRequired[list[str]],
+        "audioUrls": NotRequired[list[str]],
+        "startFrame": NotRequired[str],
+        "endFrame": NotRequired[str],
+    },
+)
+
+
 SeedanceI2vInput = TypedDict(
     "SeedanceI2vInput",
     {
@@ -4240,6 +4404,24 @@ Seedream55Input = TypedDict(
 )
 
 
+TopazImageEnhanceInput = TypedDict(
+    "TopazImageEnhanceInput",
+    {
+        "imageUrls": list[str],
+        "model": NotRequired[Literal["Standard V2", "Low Resolution V2", "Upscale High Fidelity V3", "CGI", "Text Refine"]],
+    },
+)
+
+
+TopazImageEnhanceGenInput = TypedDict(
+    "TopazImageEnhanceGenInput",
+    {
+        "imageUrls": list[str],
+        "model": NotRequired[Literal["Wonder 4", "Wonder 3.5", "Recover 3", "Redefine", "Standard MAX"]],
+    },
+)
+
+
 TopazUpscaleImageInput = TypedDict(
     "TopazUpscaleImageInput",
     {
@@ -4263,6 +4445,15 @@ TopazUpscaleVideoInput = TypedDict(
     {
         "videoUrl": str,
         "model": NotRequired[Literal["Proteus", "Artemis HQ", "Artemis MQ", "Artemis LQ", "Nyx", "Nyx Fast", "Nyx XL", "Nyx HF", "Gaia HQ", "Gaia CG", "Gaia 2", "Starlight Precise 2.5", "Starlight HQ", "Starlight Mini", "Starlight Sharp", "Starlight Fast 2"]],
+    },
+)
+
+
+TopazVideoEnhanceInput = TypedDict(
+    "TopazVideoEnhanceInput",
+    {
+        "videoUrl": str,
+        "model": NotRequired[Literal["prob-4", "ahq-12", "amq-13", "alq-13", "ghq-5", "gcg-5", "ganim-1", "nyx-3", "nxf-1", "nxl-1", "nxhf-1", "sl-2.7", "slf-3", "slm-1"]],
     },
 )
 
@@ -4527,6 +4718,7 @@ TypedModelId = Literal[
     "gemini-4-carbon",
     "gemini-4-neon",
     "gemini-decision-1",
+    "gemini-decision-2",
     "gemini-nano-banana-2.1",
     "gemini-nano-banana-3",
     "gemini-omni-1.1-flash-preview",
@@ -4612,7 +4804,7 @@ TypedModelId = Literal[
     "kling-v3-omni",
     "kling-v3-turbo",
     "kling-v4",
-    "kling-v4-5",
+    "kling-v4-5-preview",
     "kling-v4-flash",
     "kling-v4-flash-omni",
     "kling-v4-omni",
@@ -4659,6 +4851,8 @@ TypedModelId = Literal[
     "mirelo-sfx-2.0-video-to-audio",
     "mirelo-sfx-2.0-video-to-video",
     "muse-image-1.0",
+    "muse-image-2.0",
+    "muse-video-2.0",
     "ovi",
     "picsart-change-bg",
     "picsart-enhance",
@@ -4670,6 +4864,8 @@ TypedModelId = Literal[
     "picsart-qwen-makeup",
     "picsart-sana-sprint-v1",
     "picsart-sod-v8-2",
+    "picsart-video-firegoat",
+    "picsart-video-firegoat-turbo",
     "picsart-videography",
     "pixverse-c1",
     "pixverse-c1-fusion",
@@ -4677,6 +4873,8 @@ TypedModelId = Literal[
     "pixverse-v6",
     "pixverse-v6-fusion",
     "pixverse-v6-image",
+    "pixverse-v7",
+    "pixverse-v7-fusion",
     "qwen-audio-3.1-tts-flash",
     "qwen-audio-3.1-tts-next",
     "qwen-image-2",
@@ -4740,6 +4938,8 @@ TypedModelId = Literal[
     "seedance-2.5-without-moderation",
     "seedance-2.5-without-moderation-video-edit",
     "seedance-2.5-without-moderation-video-extend",
+    "seedance-2.6",
+    "seedance-2.6-flash",
     "seedance-i2v",
     "seedream-4.0",
     "seedream-4.5",
@@ -4748,9 +4948,12 @@ TypedModelId = Literal[
     "seedream-5.0-lite",
     "seedream-5.0-pro",
     "seedream-5.5",
+    "topaz-image-enhance",
+    "topaz-image-enhance-gen",
     "topaz-upscale-image",
     "topaz-upscale-image-generative",
     "topaz-upscale-video",
+    "topaz-video-enhance",
     "typesafe-evaluate",
     "veed-fabric-v1",
     "veed-fabric-v1-fast",
@@ -4819,6 +5022,7 @@ TextModelId = Literal[
 JsonModelId = Literal[
     "elephant-1",
     "gemini-decision-1",
+    "gemini-decision-2",
     "gpt-6-luna-decisions",
     "mammoth-1",
     "typesafe-evaluate",
@@ -4898,6 +5102,7 @@ ModelInputById = TypedDict(
         "gemini-4-carbon": Gemini4CarbonInput,
         "gemini-4-neon": Gemini4NeonInput,
         "gemini-decision-1": GeminiDecision1Input,
+        "gemini-decision-2": GeminiDecision2Input,
         "gemini-nano-banana-2.1": GeminiNanoBanana21Input,
         "gemini-nano-banana-3": GeminiNanoBanana3Input,
         "gemini-omni-1.1-flash-preview": GeminiOmni11FlashPreviewInput,
@@ -4983,7 +5188,7 @@ ModelInputById = TypedDict(
         "kling-v3-omni": KlingV3OmniInput,
         "kling-v3-turbo": KlingV3TurboInput,
         "kling-v4": KlingV4Input,
-        "kling-v4-5": KlingV45Input,
+        "kling-v4-5-preview": KlingV45PreviewInput,
         "kling-v4-flash": KlingV4FlashInput,
         "kling-v4-flash-omni": KlingV4FlashOmniInput,
         "kling-v4-omni": KlingV4OmniInput,
@@ -5030,6 +5235,8 @@ ModelInputById = TypedDict(
         "mirelo-sfx-2.0-video-to-audio": MireloSfx20VideoToAudioInput,
         "mirelo-sfx-2.0-video-to-video": MireloSfx20VideoToVideoInput,
         "muse-image-1.0": MuseImage10Input,
+        "muse-image-2.0": MuseImage20Input,
+        "muse-video-2.0": MuseVideo20Input,
         "ovi": OviInput,
         "picsart-change-bg": PicsartChangeBgInput,
         "picsart-enhance": PicsartEnhanceInput,
@@ -5041,6 +5248,8 @@ ModelInputById = TypedDict(
         "picsart-qwen-makeup": PicsartQwenMakeupInput,
         "picsart-sana-sprint-v1": PicsartSanaSprintV1Input,
         "picsart-sod-v8-2": PicsartSodV82Input,
+        "picsart-video-firegoat": PicsartVideoFiregoatInput,
+        "picsart-video-firegoat-turbo": PicsartVideoFiregoatTurboInput,
         "picsart-videography": PicsartVideographyInput,
         "pixverse-c1": PixverseC1Input,
         "pixverse-c1-fusion": PixverseC1FusionInput,
@@ -5048,6 +5257,8 @@ ModelInputById = TypedDict(
         "pixverse-v6": PixverseV6Input,
         "pixverse-v6-fusion": PixverseV6FusionInput,
         "pixverse-v6-image": PixverseV6ImageInput,
+        "pixverse-v7": PixverseV7Input,
+        "pixverse-v7-fusion": PixverseV7FusionInput,
         "qwen-audio-3.1-tts-flash": QwenAudio31TtsFlashInput,
         "qwen-audio-3.1-tts-next": QwenAudio31TtsNextInput,
         "qwen-image-2": QwenImage2Input,
@@ -5111,6 +5322,8 @@ ModelInputById = TypedDict(
         "seedance-2.5-without-moderation": Seedance25WithoutModerationInput,
         "seedance-2.5-without-moderation-video-edit": Seedance25WithoutModerationVideoEditInput,
         "seedance-2.5-without-moderation-video-extend": Seedance25WithoutModerationVideoExtendInput,
+        "seedance-2.6": Seedance26Input,
+        "seedance-2.6-flash": Seedance26FlashInput,
         "seedance-i2v": SeedanceI2vInput,
         "seedream-4.0": Seedream40Input,
         "seedream-4.5": Seedream45Input,
@@ -5119,9 +5332,12 @@ ModelInputById = TypedDict(
         "seedream-5.0-lite": Seedream50LiteInput,
         "seedream-5.0-pro": Seedream50ProInput,
         "seedream-5.5": Seedream55Input,
+        "topaz-image-enhance": TopazImageEnhanceInput,
+        "topaz-image-enhance-gen": TopazImageEnhanceGenInput,
         "topaz-upscale-image": TopazUpscaleImageInput,
         "topaz-upscale-image-generative": TopazUpscaleImageGenerativeInput,
         "topaz-upscale-video": TopazUpscaleVideoInput,
+        "topaz-video-enhance": TopazVideoEnhanceInput,
         "typesafe-evaluate": TypesafeEvaluateInput,
         "veed-fabric-v1": VeedFabricV1Input,
         "veed-fabric-v1-fast": VeedFabricV1FastInput,

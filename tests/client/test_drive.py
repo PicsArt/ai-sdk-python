@@ -566,3 +566,13 @@ async def test_a_null_root_is_retried_under_an_eager_task_factory() -> None:
         assert await drive.ensure_folder() == DriveFolder(name="AI", uid="R")
     finally:
         loop.set_task_factory(None)
+
+
+@pytest.mark.parametrize("namespace", ["seedance", "kling"])
+def test_parse_generation_reads_a_saved_draft(namespace: str) -> None:
+    attributes = {
+        f"{namespace}~draftTask": '{"id":"d1"}',
+        f"{namespace}~draftExpiresAt": "2026-12-24T00:00:00.000Z",
+    }
+    generation = parse_generation({"attributes": attributes})
+    assert (generation.draft_task, generation.draft_expires_at) == ({"id": "d1"}, "2026-12-24T00:00:00.000Z")
