@@ -30,6 +30,7 @@ __all__ = [
     "ClaudeOpus55Input",
     "ClaudeOpus5Input",
     "ClaudeSonnet46Input",
+    "ClaudeSonnet56Input",
     "ClaudeSonnet5Input",
     "CreatifyAuroraInput",
     "CreatifyBorealInput",
@@ -494,6 +495,15 @@ ClaudeSonnet46Input = TypedDict(
 
 ClaudeSonnet5Input = TypedDict(
     "ClaudeSonnet5Input",
+    {
+        "prompt": str,
+        "imageUrls": NotRequired[list[str]],
+    },
+)
+
+
+ClaudeSonnet56Input = TypedDict(
+    "ClaudeSonnet56Input",
     {
         "prompt": str,
         "imageUrls": NotRequired[list[str]],
@@ -4720,6 +4730,7 @@ TypedModelId = Literal[
     "claude-opus-5-5",
     "claude-sonnet-4-6",
     "claude-sonnet-5",
+    "claude-sonnet-5-6",
     "creatify-aurora",
     "creatify-boreal",
     "depth-anything-video",
@@ -5039,6 +5050,7 @@ TextModelId = Literal[
     "claude-opus-5-5",
     "claude-sonnet-4-6",
     "claude-sonnet-5",
+    "claude-sonnet-5-6",
     "eleven-speech-to-text",
     "gemini-2.5-flash",
     "gemini-3-pro",
@@ -5108,6 +5120,7 @@ ModelInputById = TypedDict(
         "claude-opus-5-5": ClaudeOpus55Input,
         "claude-sonnet-4-6": ClaudeSonnet46Input,
         "claude-sonnet-5": ClaudeSonnet5Input,
+        "claude-sonnet-5-6": ClaudeSonnet56Input,
         "creatify-aurora": CreatifyAuroraInput,
         "creatify-boreal": CreatifyBorealInput,
         "depth-anything-video": DepthAnythingVideoInput,
@@ -5430,6 +5443,7 @@ TextModelInputById = TypedDict(
         "claude-opus-5-5": ClaudeOpus55Input,
         "claude-sonnet-4-6": ClaudeSonnet46Input,
         "claude-sonnet-5": ClaudeSonnet5Input,
+        "claude-sonnet-5-6": ClaudeSonnet56Input,
         "eleven-speech-to-text": ElevenSpeechToTextInput,
         "gemini-2.5-flash": Gemini25FlashInput,
         "gemini-3-pro": Gemini3ProInput,
