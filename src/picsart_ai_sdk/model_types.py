@@ -254,6 +254,7 @@ __all__ = [
     "QwenImage2ProInput",
     "QwenImage30Input",
     "QwenImage30ProInput",
+    "QwenImage35Input",
     "RecraftCreativeUpscaleInput",
     "RecraftCrispUpscaleInput",
     "RecraftExploreInput",
@@ -3528,6 +3529,24 @@ QwenImage30ProInput = TypedDict(
 )
 
 
+QwenImage35Input = TypedDict(
+    "QwenImage35Input",
+    {
+        "prompt": str,
+        "negativePrompt": NotRequired[str],
+        "resolution": NotRequired[Literal["auto", "2048x2048", "2688x1536", "1536x2688", "2368x1728", "1728x2368", "1024x1024", "1344x768", "768x1344", "1184x864", "864x1184"]],
+        "count": NotRequired[Literal[1, 2, 4, 6]],
+        "enhancePrompt": NotRequired[bool],
+        "imageUrls": NotRequired[list[str]],
+        "seed": NotRequired[int],
+        "promptExtendMode": NotRequired[Literal["direct", "agent"]],
+        "enableThinking": NotRequired[bool],
+        "background": NotRequired[Literal["opaque", "transparent"]],
+        "consistentEdit": NotRequired[bool],
+    },
+)
+
+
 RecraftCreativeUpscaleInput = TypedDict(
     "RecraftCreativeUpscaleInput",
     {
@@ -4972,6 +4991,7 @@ TypedModelId = Literal[
     "qwen-image-2-pro",
     "qwen-image-3.0",
     "qwen-image-3.0-pro",
+    "qwen-image-3.5",
     "recraft-creative-upscale",
     "recraft-crisp-upscale",
     "recraft-explore",
@@ -5365,6 +5385,7 @@ ModelInputById = TypedDict(
         "qwen-image-2-pro": QwenImage2ProInput,
         "qwen-image-3.0": QwenImage30Input,
         "qwen-image-3.0-pro": QwenImage30ProInput,
+        "qwen-image-3.5": QwenImage35Input,
         "recraft-creative-upscale": RecraftCreativeUpscaleInput,
         "recraft-crisp-upscale": RecraftCrispUpscaleInput,
         "recraft-explore": RecraftExploreInput,
