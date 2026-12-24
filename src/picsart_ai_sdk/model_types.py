@@ -147,6 +147,7 @@ __all__ = [
     "Ideogram45Input",
     "Ideogram45PreciseEditInput",
     "Ideogram46Input",
+    "Ideogram46LayerizeInput",
     "Ideogram46PreciseEditInput",
     "IdeogramCharacterInput",
     "IdeogramPImageInput",
@@ -2071,6 +2072,17 @@ Ideogram46Input = TypedDict(
         "count": NotRequired[Literal[1, 2, 3, 4, 5, 6, 7, 8]],
         "seed": NotRequired[int],
         "enableCopyrightDetection": NotRequired[bool],
+    },
+)
+
+
+Ideogram46LayerizeInput = TypedDict(
+    "Ideogram46LayerizeInput",
+    {
+        "prompt": NotRequired[str],
+        "startFrame": str,
+        "editableText": NotRequired[bool],
+        "resolution": NotRequired[Literal["auto", "1K", "2K", "source"]],
     },
 )
 
@@ -4855,6 +4867,7 @@ TypedModelId = Literal[
     "ideogram-4-5",
     "ideogram-4-5-precise-edit",
     "ideogram-4-6",
+    "ideogram-4-6-layerize",
     "ideogram-4-6-precise-edit",
     "ideogram-character",
     "ideogram-p-image",
@@ -5104,6 +5117,7 @@ JsonModelId = Literal[
     "gemini-decision-1",
     "gemini-decision-2",
     "gpt-6-luna-decisions",
+    "ideogram-4-6-layerize",
     "mammoth-1",
     "moge-3",
     "sam-3-3d-objects",
@@ -5246,6 +5260,7 @@ ModelInputById = TypedDict(
         "ideogram-4-5": Ideogram45Input,
         "ideogram-4-5-precise-edit": Ideogram45PreciseEditInput,
         "ideogram-4-6": Ideogram46Input,
+        "ideogram-4-6-layerize": Ideogram46LayerizeInput,
         "ideogram-4-6-precise-edit": Ideogram46PreciseEditInput,
         "ideogram-character": IdeogramCharacterInput,
         "ideogram-p-image": IdeogramPImageInput,
