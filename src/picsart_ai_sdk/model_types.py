@@ -237,6 +237,7 @@ __all__ = [
     "PicsartSodV82Input",
     "PicsartVideoFiregoatInput",
     "PicsartVideoFiregoatTurboInput",
+    "PicsartVideoFiregoatUntoonInput",
     "PicsartVideographyInput",
     "PixverseC1FusionInput",
     "PixverseC1ImageInput",
@@ -3311,6 +3312,14 @@ PicsartVideoFiregoatTurboInput = TypedDict(
 )
 
 
+PicsartVideoFiregoatUntoonInput = TypedDict(
+    "PicsartVideoFiregoatUntoonInput",
+    {
+        "videoUrl": str,
+    },
+)
+
+
 PicsartVideographyInput = TypedDict(
     "PicsartVideographyInput",
     {
@@ -4934,6 +4943,7 @@ TypedModelId = Literal[
     "picsart-sod-v8-2",
     "picsart-video-firegoat",
     "picsart-video-firegoat-turbo",
+    "picsart-video-firegoat-untoon",
     "picsart-videography",
     "pixverse-c1",
     "pixverse-c1-fusion",
@@ -5324,6 +5334,7 @@ ModelInputById = TypedDict(
         "picsart-sod-v8-2": PicsartSodV82Input,
         "picsart-video-firegoat": PicsartVideoFiregoatInput,
         "picsart-video-firegoat-turbo": PicsartVideoFiregoatTurboInput,
+        "picsart-video-firegoat-untoon": PicsartVideoFiregoatUntoonInput,
         "picsart-videography": PicsartVideographyInput,
         "pixverse-c1": PixverseC1Input,
         "pixverse-c1-fusion": PixverseC1FusionInput,
