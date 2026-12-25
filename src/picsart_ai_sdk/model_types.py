@@ -2484,6 +2484,7 @@ KlingV45PreviewInput = TypedDict(
         "resolution": NotRequired[Literal["480p", "1080p"]],
         "startFrame": NotRequired[str],
         "endFrame": NotRequired[str],
+        "imageUrls": NotRequired[list[str]],
         "draft": NotRequired[bool],
         "draftTask": NotRequired[KlingV45PreviewDraftTask],
     },
