@@ -3609,7 +3609,7 @@ Recraftv3Input = TypedDict(
 Recraftv3ReplaceBgInput = TypedDict(
     "Recraftv3ReplaceBgInput",
     {
-        "prompt": NotRequired[str],
+        "prompt": str,
         "imageUrls": list[str],
     },
 )
