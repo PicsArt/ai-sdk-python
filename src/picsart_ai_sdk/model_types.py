@@ -85,7 +85,6 @@ __all__ = [
     "Gemini38FlashLiteTtsInput",
     "Gemini38FlashTtsInput",
     "Gemini3ProImageInput",
-    "Gemini3ProInput",
     "Gemini4ArgonInput",
     "Gemini4CarbonInput",
     "Gemini4NeonInput",
@@ -1124,17 +1123,6 @@ Gemini25ProTtsInput = TypedDict(
         "voiceId": NotRequired[str],
         "parts": NotRequired[list[Gemini25ProTtsParts]],
         "multiSpeakerVoiceConfigs": NotRequired[list[Gemini25ProTtsMultiSpeakerVoiceConfigs]],
-    },
-)
-
-
-Gemini3ProInput = TypedDict(
-    "Gemini3ProInput",
-    {
-        "prompt": str,
-        "imageUrls": NotRequired[list[str]],
-        "videoUrl": NotRequired[str],
-        "thinking": NotRequired[Literal["off", "low", "high"]],
     },
 )
 
@@ -4880,7 +4868,6 @@ TypedModelId = Literal[
     "gemini-2.5-flash-image",
     "gemini-2.5-flash-tts",
     "gemini-2.5-pro-tts",
-    "gemini-3-pro",
     "gemini-3-pro-image",
     "gemini-3.1-flash-image",
     "gemini-3.1-flash-lite-image",
@@ -5170,7 +5157,6 @@ TextModelId = Literal[
     "deepseek-v4.1-flash-economy",
     "eleven-speech-to-text",
     "gemini-2.5-flash",
-    "gemini-3-pro",
     "gemini-3.5-flash-lite",
     "gemini-3.7-flash",
     "gemini-3.8-flash",
@@ -5286,7 +5272,6 @@ ModelInputById = TypedDict(
         "gemini-2.5-flash-image": Gemini25FlashImageInput,
         "gemini-2.5-flash-tts": Gemini25FlashTtsInput,
         "gemini-2.5-pro-tts": Gemini25ProTtsInput,
-        "gemini-3-pro": Gemini3ProInput,
         "gemini-3-pro-image": Gemini3ProImageInput,
         "gemini-3.1-flash-image": Gemini31FlashImageInput,
         "gemini-3.1-flash-lite-image": Gemini31FlashLiteImageInput,
@@ -5579,7 +5564,6 @@ TextModelInputById = TypedDict(
         "deepseek-v4.1-flash-economy": DeepseekV41FlashEconomyInput,
         "eleven-speech-to-text": ElevenSpeechToTextInput,
         "gemini-2.5-flash": Gemini25FlashInput,
-        "gemini-3-pro": Gemini3ProInput,
         "gemini-3.5-flash-lite": Gemini35FlashLiteInput,
         "gemini-3.7-flash": Gemini37FlashInput,
         "gemini-3.8-flash": Gemini38FlashInput,
