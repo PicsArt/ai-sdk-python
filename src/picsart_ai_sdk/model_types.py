@@ -34,6 +34,10 @@ __all__ = [
     "ClaudeSonnet5Input",
     "CreatifyAuroraInput",
     "CreatifyBorealInput",
+    "DeepseekV41FlashEconomyInput",
+    "DeepseekV41FlashInput",
+    "DeepseekV4FlashInput",
+    "DeepseekV4ProInput",
     "DepthAnythingVideoInput",
     "Elephant1Input",
     "ElevenAudioIsolationInput",
@@ -92,6 +96,8 @@ __all__ = [
     "GeminiOmni11FlashPreviewInput",
     "GeminiOmni12FlashInput",
     "GeminiOmniFlashPreviewInput",
+    "Glm53FlashInput",
+    "Glm54Input",
     "Gpt41MiniInput",
     "Gpt41NanoInput",
     "Gpt4oInput",
@@ -535,6 +541,44 @@ CreatifyBorealInput = TypedDict(
         "aspectRatio": NotRequired[Literal["auto", "16:9", "9:16", "1:1", "4:3", "3:4"]],
         "duration": NotRequired[int],
         "manifestDisclosure": NotRequired[bool],
+    },
+)
+
+
+DeepseekV4FlashInput = TypedDict(
+    "DeepseekV4FlashInput",
+    {
+        "prompt": str,
+        "thinking": NotRequired[Literal["low", "medium", "high", "xhigh", "max"]],
+    },
+)
+
+
+DeepseekV4ProInput = TypedDict(
+    "DeepseekV4ProInput",
+    {
+        "prompt": str,
+        "thinking": NotRequired[Literal["low", "medium", "high", "xhigh", "max"]],
+    },
+)
+
+
+DeepseekV41FlashInput = TypedDict(
+    "DeepseekV41FlashInput",
+    {
+        "prompt": str,
+        "imageUrls": NotRequired[list[str]],
+        "thinking": NotRequired[Literal["low", "medium", "high", "xhigh", "max"]],
+    },
+)
+
+
+DeepseekV41FlashEconomyInput = TypedDict(
+    "DeepseekV41FlashEconomyInput",
+    {
+        "prompt": str,
+        "imageUrls": NotRequired[list[str]],
+        "thinking": NotRequired[Literal["low", "medium", "high", "xhigh", "max"]],
     },
 )
 
@@ -1376,6 +1420,26 @@ GeminiOmniFlashPreviewInput = TypedDict(
         "duration": NotRequired[Literal[3, 5, 6, 8, 10]],
         "imageUrls": NotRequired[list[str]],
         "videoUrl": NotRequired[str],
+    },
+)
+
+
+Glm53FlashInput = TypedDict(
+    "Glm53FlashInput",
+    {
+        "prompt": str,
+        "imageUrls": NotRequired[list[str]],
+        "thinking": NotRequired[Literal["low", "medium", "high", "xhigh", "max"]],
+    },
+)
+
+
+Glm54Input = TypedDict(
+    "Glm54Input",
+    {
+        "prompt": str,
+        "imageUrls": NotRequired[list[str]],
+        "thinking": NotRequired[Literal["low", "medium", "high", "xhigh", "max"]],
     },
 )
 
@@ -4774,6 +4838,10 @@ TypedModelId = Literal[
     "claude-sonnet-5-6",
     "creatify-aurora",
     "creatify-boreal",
+    "deepseek-v4-flash",
+    "deepseek-v4-pro",
+    "deepseek-v4.1-flash",
+    "deepseek-v4.1-flash-economy",
     "depth-anything-video",
     "elephant-1",
     "eleven-audio-isolation",
@@ -4832,6 +4900,8 @@ TypedModelId = Literal[
     "gemini-omni-1.1-flash-preview",
     "gemini-omni-1.2-flash",
     "gemini-omni-flash-preview",
+    "glm-5.3-flash",
+    "glm-5.4",
     "gpt-4.1-mini",
     "gpt-4.1-nano",
     "gpt-4o",
@@ -5095,6 +5165,10 @@ TextModelId = Literal[
     "claude-sonnet-4-6",
     "claude-sonnet-5",
     "claude-sonnet-5-6",
+    "deepseek-v4-flash",
+    "deepseek-v4-pro",
+    "deepseek-v4.1-flash",
+    "deepseek-v4.1-flash-economy",
     "eleven-speech-to-text",
     "gemini-2.5-flash",
     "gemini-3-pro",
@@ -5104,6 +5178,8 @@ TextModelId = Literal[
     "gemini-4-argon",
     "gemini-4-carbon",
     "gemini-4-neon",
+    "glm-5.3-flash",
+    "glm-5.4",
     "gpt-4.1-mini",
     "gpt-4.1-nano",
     "gpt-4o",
@@ -5168,6 +5244,10 @@ ModelInputById = TypedDict(
         "claude-sonnet-5-6": ClaudeSonnet56Input,
         "creatify-aurora": CreatifyAuroraInput,
         "creatify-boreal": CreatifyBorealInput,
+        "deepseek-v4-flash": DeepseekV4FlashInput,
+        "deepseek-v4-pro": DeepseekV4ProInput,
+        "deepseek-v4.1-flash": DeepseekV41FlashInput,
+        "deepseek-v4.1-flash-economy": DeepseekV41FlashEconomyInput,
         "depth-anything-video": DepthAnythingVideoInput,
         "elephant-1": Elephant1Input,
         "eleven-audio-isolation": ElevenAudioIsolationInput,
@@ -5226,6 +5306,8 @@ ModelInputById = TypedDict(
         "gemini-omni-1.1-flash-preview": GeminiOmni11FlashPreviewInput,
         "gemini-omni-1.2-flash": GeminiOmni12FlashInput,
         "gemini-omni-flash-preview": GeminiOmniFlashPreviewInput,
+        "glm-5.3-flash": Glm53FlashInput,
+        "glm-5.4": Glm54Input,
         "gpt-4.1-mini": Gpt41MiniInput,
         "gpt-4.1-nano": Gpt41NanoInput,
         "gpt-4o": Gpt4oInput,
@@ -5492,6 +5574,10 @@ TextModelInputById = TypedDict(
         "claude-sonnet-4-6": ClaudeSonnet46Input,
         "claude-sonnet-5": ClaudeSonnet5Input,
         "claude-sonnet-5-6": ClaudeSonnet56Input,
+        "deepseek-v4-flash": DeepseekV4FlashInput,
+        "deepseek-v4-pro": DeepseekV4ProInput,
+        "deepseek-v4.1-flash": DeepseekV41FlashInput,
+        "deepseek-v4.1-flash-economy": DeepseekV41FlashEconomyInput,
         "eleven-speech-to-text": ElevenSpeechToTextInput,
         "gemini-2.5-flash": Gemini25FlashInput,
         "gemini-3-pro": Gemini3ProInput,
@@ -5501,6 +5587,8 @@ TextModelInputById = TypedDict(
         "gemini-4-argon": Gemini4ArgonInput,
         "gemini-4-carbon": Gemini4CarbonInput,
         "gemini-4-neon": Gemini4NeonInput,
+        "glm-5.3-flash": Glm53FlashInput,
+        "glm-5.4": Glm54Input,
         "gpt-4.1-mini": Gpt41MiniInput,
         "gpt-4.1-nano": Gpt41NanoInput,
         "gpt-4o": Gpt4oInput,
