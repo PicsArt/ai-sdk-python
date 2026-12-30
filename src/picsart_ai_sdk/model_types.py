@@ -3598,7 +3598,6 @@ QwenImage35Input = TypedDict(
     "QwenImage35Input",
     {
         "prompt": str,
-        "negativePrompt": NotRequired[str],
         "resolution": NotRequired[Literal["auto", "2048x2048", "2688x1536", "1536x2688", "2368x1728", "1728x2368", "1024x1024", "1344x768", "768x1344", "1184x864", "864x1184"]],
         "count": NotRequired[Literal[1, 2, 4, 6]],
         "enhancePrompt": NotRequired[bool],
